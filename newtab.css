@@ -97,7 +97,7 @@ html, body {
     user-select: none;
 }
 
-.bookmarks .tile {
+.tile {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -112,22 +112,22 @@ html, body {
     -webkit-user-drag: none;
 }
 
-.bookmarks .tile .label {
+.tile .label {
     max-width: 76px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.bookmarks .tile .icon {
+.tile .icon {
     position: relative;
     width: 32px;
     height: 32px;
     margin-bottom: 6px;
 }
 
-.bookmarks .tile img,
-.bookmarks .tile .letter {
+.tile img,
+.tile .letter {
     width: 32px;
     height: 32px;
     border-radius: 6px;
@@ -135,7 +135,7 @@ html, body {
     pointer-events: none;
 }
 
-.bookmarks .tile .letter {
+.tile .letter {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -144,13 +144,13 @@ html, body {
     font-size: 16px;
 }
 
-.bookmarks .tile:hover {
+.tile:hover {
     transform: scale(1.1);
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 
 /* "+" tile */
-.bookmarks .add .letter {
+.add .letter {
     background: rgba(0, 0, 0, 0.45);
     border: 1px dashed rgba(255, 255, 255, 0.6);
     box-sizing: border-box;
@@ -164,19 +164,25 @@ body.dragging * {
     cursor: grabbing !important;
 }
 
-body.dragging .tile:hover {
+/* From pressing a shortcut until the mouse moves on after a drop, every icon stays at its
+   normal size: no hover growth, no size animation. */
+body.pressing .bookmarks .tile,
+body.dragging .bookmarks .tile,
+body.just-dropped .bookmarks .tile,
+.drag-ghost {
     transform: none;
+    transition: none;
 }
 
 /* the shortcut being moved: its old spot shows only a faint copy */
-.bookmarks .tile.drag-source {
+.tile.drag-source {
     opacity: 0.25;
 }
 
 /* where it will land: that spot's own icon fades, and a dashed icon outline is drawn over it */
-.bookmarks .tile.drop-target img,
-.bookmarks .tile.drop-target .letter,
-.bookmarks .tile.drop-target .label {
+.tile.drop-target img,
+.tile.drop-target .letter,
+.tile.drop-target .label {
     opacity: 0.3;
 }
 
@@ -200,7 +206,7 @@ body.dragging .tile:hover {
     position: fixed;
     z-index: 50;
     pointer-events: none;
-    transform: translate(-50%, -40%) scale(1.12);
+    transform: translate(-50%, -40%) !important; /* same size as on the page */
     opacity: 0.8;
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.8));
 }

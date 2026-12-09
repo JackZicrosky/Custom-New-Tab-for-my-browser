@@ -348,6 +348,20 @@
             return;
         }
         Press = { Tile: Tile, Index: Number(Tile.dataset.index), X: Event.clientX, Y: Event.clientY };
+        document.body.classList.add("pressing");
+    });
+
+    // After a drop, icons keep their normal size until the mouse has moved on a little.
+    var DropPoint = null;
+    var Last = { X: 0, Y: 0 };
+    document.addEventListener("pointermove", function (Event)
+    {
+        Last = { X: Event.clientX, Y: Event.clientY };
+        if (DropPoint && Math.abs(Event.clientX - DropPoint.X) + Math.abs(Event.clientY - DropPoint.Y) > 12)
+        {
+            DropPoint = null;
+            document.body.classList.remove("just-dropped");
+        }
     });
 
     function StartDrag()
@@ -427,11 +441,14 @@
             Ghost = null;
             SetTarget(null);
             document.body.classList.remove("dragging");
+            document.body.classList.add("just-dropped");
+            DropPoint = { X: Last.X, Y: Last.Y };
             JustDragged = true;
             setTimeout(function () { JustDragged = false; }, 0);
             Render();
         }
         Press = null;
+        document.body.classList.remove("pressing");
     }
 
     document.addEventListener("pointerup", function () { EndDrag(true); });
