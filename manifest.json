@@ -1,0 +1,13 @@
+{
+    "manifest_version": 3,
+    "name": "Custom New Tab",
+    "version": "2.0.0",
+    "description": "Jack's new tab page: video background, search, and shortcuts you can add, rename, delete and drag around. Everything loads from this folder (no internet needed).",
+    "chrome_url_overrides": {
+        "newtab": "index.html"
+    },
+    "permissions": ["storage", "favicon"],
+    "icons": {
+        "128": "icons/app-128.png"
+    }
+}
