@@ -16,6 +16,6 @@ It's a small browser extension, so it opens **instantly from my PC**: the video 
 - **Rename / change address / delete:** right-click a shortcut. Deleting shows an **Undo** for a few seconds.
 - **Move shortcuts:** click, hold and drag a shortcut onto another one. A dashed outline shows where it will land; letting go swaps the two.
 
-Shortcuts are saved in the browser and stay after restarts. New shortcuts use the browser's own saved icon for that site (visit the site once if it shows a plain globe or letter).
+Shortcuts are saved in the browser and stay after restarts. Each browser keeps its own list. To start another computer with this one's list, put a `layout.json` (`{"stamp": "...", "shortcuts": [...]}`) in the folder: it is copied in once per new stamp, then that browser's own edits are kept. New shortcuts use the browser's own saved icon for that site (visit the site once if it shows a plain globe or letter).
 
 The page also still works as a normal website (GitHub Pages); shortcuts are then saved in that browser's local storage.

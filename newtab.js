@@ -485,9 +485,44 @@
 
     // ---- Start --------------------------------------------------------------------------------------------
 
+    // A layout.json next to this page (made by the laptop setup from the PC's layout) is applied once:
+    // each new copy has a new "stamp", and after it is applied, changes made on this browser are kept.
+    function LoadLayoutFile(Done)
+    {
+        if (!IsExtension)
+        {
+            Done(null);
+            return;
+        }
+        fetch("layout.json").then(function (R) { return R.ok ? R.json() : null; }).catch(function () { return null; }).then(function (File)
+        {
+            if (!File || !Array.isArray(File.shortcuts) || !File.stamp)
+            {
+                Done(null);
+                return;
+            }
+            chrome.storage.local.get({ layoutStamp: "" }, function (Got)
+            {
+                Done(Got.layoutStamp === File.stamp ? null : File);
+            });
+        });
+    }
+
     Load(function (Saved)
     {
-        Shortcuts = Array.isArray(Saved) ? Saved : Defaults.slice();
-        Render();
+        LoadLayoutFile(function (File)
+        {
+            if (File)
+            {
+                Shortcuts = File.shortcuts;
+                Save();
+                chrome.storage.local.set({ layoutStamp: File.stamp });
+            }
+            else
+            {
+                Shortcuts = Array.isArray(Saved) ? Saved : Defaults.slice();
+            }
+            Render();
+        });
     });
 })();
